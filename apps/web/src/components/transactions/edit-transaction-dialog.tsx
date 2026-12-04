@@ -41,9 +41,7 @@ export function EditTransactionDialog({
             <DialogDescription className="min-w-0 [overflow-wrap:anywhere]">
               {transaction?.originalDescription}
             </DialogDescription>
-            {transaction && (transaction.smsSource || transaction.smsVerified) && (
-              <SmsSourceInfo transactionId={transaction.id} />
-            )}
+            {transaction && <SmsSourceInfo transactionId={transaction.id} />}
           </div>
         </DialogHeader>
         {transaction && (

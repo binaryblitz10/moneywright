@@ -207,7 +207,8 @@ export function toTransactionResponse(txn: Transaction): TransactionResponse {
     categorySource: txn.categorySource ?? null,
     nameSource: txn.nameSource ?? null,
     smsSource: txn.hash.startsWith('sms:'),
-    smsVerified: txn.smsVerified ?? false,
+    // Every statement line counts as verified; only bank message and hand-entered ones are provisional
+    smsVerified: !/^(sms|manual):/.test(txn.hash),
     createdAt: txn.createdAt,
     updatedAt: txn.updatedAt,
   }
